@@ -2,6 +2,11 @@
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: { globalNotFound: true },
+  async redirects() {
+    // Bare domain goes to English; /ar is linked from every page.
+    return [{ source: "/", destination: "/en", permanent: false }]
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

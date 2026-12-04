@@ -1,0 +1,48 @@
+/*
+  Design tokens. Neutral placeholders until Mohammed's personal brand is chosen:
+  the brand work replaces the values here (and the typefaces in lib/fonts.ts), not the components.
+*/
+:root {
+  /* Colour */
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f2;
+  --color-ink: #111111;
+  --color-muted: #5f5f5b;
+  --color-line: #e2e2de;
+  --color-accent: #111111;
+  --color-focus: #1f5fd1;
+
+  /* Type */
+  --font-body: var(--font-latin), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-body-ar: var(--font-arabic), var(--font-latin), "Segoe UI", Tahoma, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+
+  --leading-tight: 1.1;
+  --leading-body: 1.6;
+  --tracking-caps: 0.08em;
+
+  /* Space and layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 68ch;
+  --content: 1200px;
+  --content-wide: 1600px;
+
+  /* Shape and motion */
+  --radius: 0;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 240ms;
+}

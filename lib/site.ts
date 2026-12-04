@@ -1,46 +1,67 @@
-// Single source of truth for site content and metadata.
+// Site-wide facts about Mohammed, in English and Arabic. Edit here; every page, metadata and the sitemap read from this file.
+// Anything marked CONFIRM needs Mohammed's sign-off before launch. All Arabic text needs his review.
+import type { T } from "@/lib/i18n"
 
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const site = {
-  name: "Mohammed Ali Yassin",
-  title: "Mohammed Ali Yassin — Architecture Portfolio",
-  description:
-    "Portfolio of Mohammed Ali Yassin, a senior architecture student at the University of Technology in Baghdad exploring the intersection of futuristic aesthetics and functional environments.",
+  name: { en: "Mohammed Ali Yassin", ar: "محمد علي ياسين" } satisfies T,
+  shortName: "MAY",
+  title: { en: "Mohammed Ali Yassin · Architecture", ar: "محمد علي ياسين · عمارة" } satisfies T,
+  description: {
+    en: "Architecture portfolio of Mohammed Ali Yassin, a senior-year student at the University of Technology, Baghdad. Selected work includes INBAT, a regenerative agricultural campus on the Tigris in Maysan.",
+    ar: "ملف أعمال محمد علي ياسين، طالب المرحلة الأخيرة في قسم العمارة بالجامعة التكنولوجية في بغداد. من أعماله المختارة «إنبات»، مجمّع زراعي تجديدي على نهر دجلة في ميسان.",
+  } satisfies T,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (productionHost ? `https://${productionHost}` : "http://localhost:3000"),
-  locale: "en_US",
-  location: "Baghdad, Iraq",
+  location: { en: "Baghdad, Iraq", ar: "بغداد، العراق" } satisfies T,
+  // CONFIRM: mohammedaliyassin.com has no DNS records, so this address cannot receive mail yet.
   email: "hello@mohammedaliyassin.com",
+  // CONFIRM: handles carried over from the previous site; not yet verified.
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/mohammed.ali.yassin" },
-    { label: "Behance", href: "https://www.behance.net/mohammedaliyassin" },
+    { label: { en: "Instagram", ar: "إنستغرام" }, href: "https://www.instagram.com/mohammed.ali.yassin" },
+    { label: { en: "Behance", ar: "بيهانس" }, href: "https://www.behance.net/mohammedaliyassin" },
   ],
-} as const
-
-export type Project = {
-  slug: string
-  title: string
-  category: string
-  year: number
-  image: string
-  alt: string
+  // Set to a path in /public (e.g. "/Yassin_CV.pdf") once Mohammed supplies a CV; the button appears automatically.
+  cvPath: null as string | null,
+  // Set to a path in /public once the portfolio PDF exists (20 pages / under 32 MB for Columbia; 30 for MIT).
+  portfolioPath: null as string | null,
 }
 
-export const projects: Project[] = [
-  {
-    slug: "primary-school",
-    title: "Primary School",
-    category: "Community",
-    year: 2025,
-    image: "/CommunityPrimarySchool.jpg",
-    alt: "Architectural rendering of the Community Primary School project",
-  },
-  {
-    slug: "tedx-baghdad",
-    title: "Booth Exhibition",
-    category: "TEDxBaghdad",
-    year: 2024,
-    image: "/TEDxBaghdad.jpg",
-    alt: "Exhibition booth designed for TEDxBaghdad",
-  },
-]
+// Short statement used on the home page. English adapted from Mohammed's previous site.
+export const intro: T = {
+  en: "Senior architecture student at the University of Technology, Baghdad. My work explores the meeting point of futuristic form and functional, landscape-led environments.",
+  ar: "طالب في المرحلة الأخيرة بقسم العمارة في الجامعة التكنولوجية ببغداد. أستكشف في أعمالي نقطة التقاء الشكل المستقبلي بالبيئات الوظيفية التي يقودها المشهد الطبيعي.",
+}
+
+type Entry = { period: T; title: T; detail?: T }
+
+export const about: { bio: T[]; education: Entry[]; experience: Entry[]; tools: string[] } = {
+  // English from Mohammed's previous site text, lightly edited; edit freely.
+  bio: [
+    {
+      en: "I am a senior architecture student at the University of Technology in Baghdad and an active member of the Archi Youth Community.",
+      ar: "أنا طالب في المرحلة الأخيرة بقسم العمارة في الجامعة التكنولوجية ببغداد، وعضو فاعل في مجتمع Archi Youth.",
+    },
+    {
+      en: "I work at the crossroads of architecture, design and art, and treat experimentation as a method. My thesis, INBAT, applies that approach to agriculture, water and land rehabilitation in southern Iraq.",
+      ar: "أعمل عند تقاطع العمارة والتصميم والفن، وأتخذ من التجريب منهجًا. ويطبّق مشروع تخرّجي «إنبات» هذا النهج على الزراعة والمياه وإعادة تأهيل الأراضي في جنوب العراق.",
+    },
+  ],
+  education: [
+    {
+      period: { en: "Current", ar: "حاليًا" },
+      title: { en: "Department of Architecture, University of Technology", ar: "قسم العمارة، الجامعة التكنولوجية" },
+      detail: { en: "Senior year, Group E. Thesis: INBAT (2026–27).", ar: "المرحلة الأخيرة، المجموعة E. مشروع التخرج: «إنبات» للعام الدراسي 2026–2027." },
+    },
+  ],
+  experience: [
+    {
+      period: { en: "2024", ar: "2024" },
+      title: { en: "Exhibition booth, TEDxBaghdad", ar: "جناح معرض، TEDxBaghdad" },
+      detail: { en: "Design of the event's exhibition booth.", ar: "تصميم جناح المعرض الخاص بالفعالية." },
+    },
+    { period: { en: "Ongoing", ar: "مستمر" }, title: { en: "Member, Archi Youth Community", ar: "عضو، مجتمع Archi Youth" } },
+  ],
+  // CONFIRM: only tools evidenced in his work are listed. Mohammed to add the rest.
+  tools: ["Rhinoceros 3D"],
+}
