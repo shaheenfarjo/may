@@ -545,3 +545,41 @@ ol {
   font-size: var(--text-xl);
   font-weight: 500;
 }
+
+/* ---------- Research and extras ---------- */
+
+.page-title--long {
+  max-width: 22ch;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.narrow {
+  max-width: calc(680px + 2 * var(--gutter));
+}
+
+.bullets {
+  list-style: disc;
+  padding-inline-start: 1.25em;
+}
+
+.bullets li + li {
+  margin-block-start: var(--space-2);
+}
+
+.sources ol {
+  list-style: decimal;
+  padding-inline-start: 1.5em;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.sources li + li {
+  margin-block-start: var(--space-2);
+}
+
+.portrait {
+  width: min(320px, 60%);
+  margin-block-end: var(--space-5);
+  background: var(--color-surface);
+}

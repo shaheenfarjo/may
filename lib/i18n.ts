@@ -22,6 +22,8 @@ export const languages = (path = "") => ({
 export const ui = {
   work: { en: "Work", ar: "الأعمال" },
   about: { en: "About", ar: "نبذة" },
+  research: { en: "Research", ar: "البحث" },
+  portraitAlt: { en: "Portrait of Mohammed Ali Yassin", ar: "صورة شخصية لمحمد علي ياسين" },
   contact: { en: "Contact", ar: "تواصل" },
   selectedWork: { en: "Selected work", ar: "أعمال مختارة" },
   skip: { en: "Skip to content", ar: "انتقل إلى المحتوى" },

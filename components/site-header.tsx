@@ -6,6 +6,7 @@ import { site } from "@/lib/site"
 export function SiteHeader({ lang }: { lang: Locale }) {
   const nav = [
     { to: href(lang, "/#work"), label: ui.work[lang] },
+    { to: href(lang, "/research"), label: ui.research[lang] },
     { to: href(lang, "/about"), label: ui.about[lang] },
     { to: href(lang, "/about#contact"), label: ui.contact[lang] },
   ]

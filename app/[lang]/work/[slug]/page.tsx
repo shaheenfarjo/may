@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Blocks } from "@/components/blocks"
 import { Figure } from "@/components/figure"
 import { JsonLd } from "@/components/json-ld"
 import { href, isLocale, languages, type Locale, locales, ui } from "@/lib/i18n"
@@ -49,8 +50,6 @@ function factRows(p: Project, lang: Locale) {
   p.facts?.forEach((f) => rows.push({ label: f.label[lang], value: f.value[lang] }))
   return rows
 }
-
-const area = (v: string, lang: Locale) => (lang === "ar" ? v.replace("m²", "م²") : v)
 
 export default async function ProjectPage({ params }: Props) {
   const { lang, slug } = await params
@@ -101,51 +100,7 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       </div>
 
-      {project.blocks?.map((block, i) => {
-        switch (block.kind) {
-          case "text":
-            return (
-              <section key={i} className="wrap prose">
-                <h2>{block.heading[lang]}</h2>
-                {block.body.map((para, j) => (
-                  <p key={j}>{para[lang]}</p>
-                ))}
-              </section>
-            )
-          case "image":
-            return (
-              <div key={i} className={block.wide ? "wrap-wide" : "wrap"}>
-                <Figure image={block.image} lang={lang} sizes={block.wide ? "100vw" : "(max-width: 1200px) 100vw, 1200px"} />
-              </div>
-            )
-          case "pair":
-            return (
-              <div key={i} className="wrap pair">
-                {block.images.map((img) => (
-                  <Figure key={img.src} image={img} lang={lang} sizes="(max-width: 900px) 100vw, 600px" />
-                ))}
-              </div>
-            )
-          case "list":
-            return (
-              <section key={i} className="wrap prose">
-                <h2>{block.heading[lang]}</h2>
-                {block.intro ? <p>{block.intro[lang]}</p> : null}
-                <ul className="spec-list">
-                  {block.items.map((item) => (
-                    <li key={item.label.en}>
-                      <span>
-                        {item.swatch ? <span className="swatch" style={{ background: item.swatch }} aria-hidden="true" /> : null}
-                        {item.label[lang]}
-                      </span>
-                      <span className="num">{area(item.value, lang)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-        }
-      })}
+      {project.blocks ? <Blocks blocks={project.blocks} lang={lang} /> : null}
 
       <nav className="wrap project__foot" aria-label={ui.projectNav[lang]}>
         <Link href={href(lang, "/#work")}>

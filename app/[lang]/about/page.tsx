@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { JsonLd } from "@/components/json-ld"
 import { href, isLocale, languages, type Locale, type T, ui } from "@/lib/i18n"
 import { personSchema } from "@/lib/schema"
-import { about, site } from "@/lib/site"
+import { about, profiles, site } from "@/lib/site"
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -45,6 +46,17 @@ export default async function AboutPage({ params }: Props) {
 
       <div className="wrap about">
         <div className="prose">
+          {site.portrait ? (
+            <Image
+              className="portrait"
+              src={site.portrait.src}
+              width={site.portrait.width}
+              height={site.portrait.height}
+              alt={ui.portraitAlt[lang]}
+              sizes="(max-width: 900px) 60vw, 320px"
+              priority
+            />
+          ) : null}
           {about.bio.map((p, i) => (
             <p key={i} className={i === 0 ? "lead" : undefined}>
               {p[lang]}
@@ -96,7 +108,7 @@ export default async function AboutPage({ params }: Props) {
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
         <ul className="inline-list">
-          {site.social.map((s) => (
+          {profiles().map((s) => (
             <li key={s.href}>
               <a href={s.href} target="_blank" rel="noopener noreferrer">
                 {s.label[lang]}

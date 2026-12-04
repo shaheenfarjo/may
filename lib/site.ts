@@ -16,6 +16,10 @@ export const site = {
   location: { en: "Baghdad, Iraq", ar: "بغداد، العراق" } satisfies T,
   // Delivered through Cloudflare Email Routing on mohammedaliyassin.com.
   email: "hello@mohammedaliyassin.com",
+  // Profile URL once Mohammed sets up LinkedIn; the link appears on About and in the footer automatically.
+  linkedin: null as string | null,
+  // Portrait in /public (e.g. "/portrait.jpg", 4:5) once taken; it appears on About automatically.
+  portrait: null as { src: string; width: number; height: number } | null,
   social: [
     { label: { en: "Instagram", ar: "إنستغرام" }, href: "https://www.instagram.com/mohammed.ali.yassin" },
     { label: { en: "Behance", ar: "بيهانس" }, href: "https://www.behance.net/mohammedaliyassin" },
@@ -64,3 +68,9 @@ export const about: { bio: T[]; education: Entry[]; experience: Entry[]; tools: 
   // CONFIRM: only tools evidenced in his work are listed. Mohammed to add the rest.
   tools: ["Rhinoceros 3D"],
 }
+
+/** Public profiles shown in the footer, on About and in structured data (LinkedIn first once set). */
+export const profiles = (): { label: T; href: string }[] => [
+  ...(site.linkedin ? [{ label: { en: "LinkedIn", ar: "لينكدإن" }, href: site.linkedin }] : []),
+  ...site.social,
+]

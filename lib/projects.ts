@@ -12,9 +12,11 @@ export type Img = {
 
 export type Block =
   | { kind: "text"; heading: T; body: T[] }
-  | { kind: "image"; image: Img; wide?: boolean }
+  | { kind: "image"; image: Img; wide?: boolean; narrow?: boolean }
   | { kind: "pair"; images: [Img, Img] }
   | { kind: "list"; heading: T; intro?: T; items: { label: T; value: string; swatch?: string }[] }
+  | { kind: "bullets"; heading: T; items: T[] }
+  | { kind: "sources"; heading: T; items: { text: string; href?: string }[] }
 
 export type Project = {
   slug: string

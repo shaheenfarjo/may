@@ -1,5 +1,5 @@
 import { type Locale, ui } from "@/lib/i18n"
-import { site } from "@/lib/site"
+import { profiles, site } from "@/lib/site"
 
 export function SiteFooter({ lang }: { lang: Locale }) {
   return (
@@ -12,7 +12,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <li>
             <a href={`mailto:${site.email}`}>{ui.email[lang]}</a>
           </li>
-          {site.social.map((s) => (
+          {profiles().map((s) => (
             <li key={s.href}>
               <a href={s.href} target="_blank" rel="noopener noreferrer">
                 {s.label[lang]}

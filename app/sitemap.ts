@@ -8,6 +8,7 @@ const abs = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     { path: "", priority: 1 },
+    { path: "/research", priority: 0.8 },
     { path: "/about", priority: 0.8 },
     ...caseStudies.map((p) => ({ path: `/work/${p.slug}`, priority: 0.9 })),
   ]
