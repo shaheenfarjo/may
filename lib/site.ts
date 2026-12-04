@@ -27,10 +27,10 @@ export const site = {
   portfolioPath: null as string | null,
 }
 
-// Short statement used on the home page. English adapted from Mohammed's previous site.
+// Short statement used on the home page. English is the positioning line from Mohammed's INBAT playbook (Drive).
 export const intro: T = {
-  en: "Senior architecture student at the University of Technology, Baghdad. My work explores the meeting point of futuristic form and functional, landscape-led environments.",
-  ar: "طالب في المرحلة الأخيرة بقسم العمارة في الجامعة التكنولوجية ببغداد. أستكشف في أعمالي نقطة التقاء الشكل المستقبلي بالبيئات الوظيفية التي يقودها المشهد الطبيعي.",
+  en: "Architecture student designing climate-responsive, regenerative places for Iraq.",
+  ar: "طالب عمارة يصمّم أماكن متجددة تستجيب للمناخ في العراق.",
 }
 
 type Entry = { period: T; title: T; detail?: T }
