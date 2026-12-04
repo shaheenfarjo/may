@@ -1,6 +1,5 @@
 // Project content in English and Arabic. To add a project: put images in /public/work/<slug>/ and add an entry below.
 // Projects with `blocks` get their own case-study page at /<lang>/work/<slug>; the rest show as cards only.
-// All Arabic text needs Mohammed's review.
 import type { T } from "@/lib/i18n"
 
 export type Img = {
@@ -44,7 +43,6 @@ const inbat = (name: string, alt: T, width = 2400, height = 1500, caption?: T): 
 export const projects: Project[] = [
   {
     slug: "inbat",
-    // CONFIRM: Arabic project name «إنبات» (germination) and the Arabic expansion of the acronym.
     title: { en: "INBAT", ar: "إنبات" },
     subtitle: {
       en: "Iraqi National Bureau for Agricultural & Territorial Rehabilitation",

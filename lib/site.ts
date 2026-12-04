@@ -1,5 +1,5 @@
 // Site-wide facts about Mohammed, in English and Arabic. Edit here; every page, metadata and the sitemap read from this file.
-// Anything marked CONFIRM needs Mohammed's sign-off before launch. All Arabic text needs his review.
+// Anything marked CONFIRM still needs Mohammed's input. Arabic text approved Dec 2026.
 import type { T } from "@/lib/i18n"
 
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -14,9 +14,8 @@ export const site = {
   } satisfies T,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (productionHost ? `https://${productionHost}` : "http://localhost:3000"),
   location: { en: "Baghdad, Iraq", ar: "بغداد، العراق" } satisfies T,
-  // CONFIRM: mohammedaliyassin.com has no DNS records, so this address cannot receive mail yet.
+  // Delivered through Cloudflare Email Routing on mohammedaliyassin.com.
   email: "hello@mohammedaliyassin.com",
-  // CONFIRM: handles carried over from the previous site; not yet verified.
   social: [
     { label: { en: "Instagram", ar: "إنستغرام" }, href: "https://www.instagram.com/mohammed.ali.yassin" },
     { label: { en: "Behance", ar: "بيهانس" }, href: "https://www.behance.net/mohammedaliyassin" },
