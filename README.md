@@ -18,7 +18,7 @@ Arabic pages render right-to-left; layout uses CSS logical properties so both di
 - **Site, bio, CV entries, contact:** [`lib/site.ts`](lib/site.ts)
 - **Projects:** [`lib/projects.ts`](lib/projects.ts). Images go in `public/work/<slug>/`. A project with `blocks` gets a case-study page; without them it shows as a card only. Fill `credits` (course, tutor, individual/group, role) for every project: graduate schools ask for it.
 - **Interface labels:** [`lib/i18n.ts`](lib/i18n.ts)
-- **CV and portfolio PDFs:** drop them in `public/` and set `cvPath` / `portfolioPath` in `lib/site.ts`; the download buttons appear automatically.
+- **CV and portfolio PDFs:** drop them in `public/` and set `cvPath` (one file per language) / `portfolioPath` in `lib/site.ts`; the download buttons appear automatically.
 
 Every text field has an `en` and an `ar` value. Search for `CONFIRM` to find facts that still need Mohammed's sign-off.
 

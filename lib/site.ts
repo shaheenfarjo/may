@@ -20,8 +20,8 @@ export const site = {
     { label: { en: "Instagram", ar: "إنستغرام" }, href: "https://www.instagram.com/mohammed.ali.yassin" },
     { label: { en: "Behance", ar: "بيهانس" }, href: "https://www.behance.net/mohammedaliyassin" },
   ],
-  // Set to a path in /public (e.g. "/Yassin_CV.pdf") once Mohammed supplies a CV; the button appears automatically.
-  cvPath: null as string | null,
+  // CV per language, in /public. Draft: replace the files (same names) when the CV thread updates them.
+  cvPath: { en: "/Yassin_CV_EN.pdf", ar: "/Yassin_CV_AR.pdf" } as T | null,
   // Set to a path in /public once the portfolio PDF exists (20 pages / under 32 MB for Columbia; 30 for MIT).
   portfolioPath: null as string | null,
 }

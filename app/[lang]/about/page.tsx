@@ -53,7 +53,7 @@ export default async function AboutPage({ params }: Props) {
           {site.cvPath || site.portfolioPath ? (
             <p className="button-row">
               {site.cvPath ? (
-                <a className="button" href={site.cvPath} download>
+                <a className="button" href={site.cvPath[lang]} download>
                   {ui.cv[lang]}
                 </a>
               ) : null}
