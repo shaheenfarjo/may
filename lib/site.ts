@@ -26,7 +26,7 @@ export const site = {
   ],
   // CV per language, in /public. Draft: replace the files (same names) when the CV thread updates them.
   cvPath: { en: "/Yassin_CV_EN.pdf", ar: "/Yassin_CV_AR.pdf" } as T | null,
-  // Set to a path in /public once the portfolio PDF exists (20 pages / under 32 MB for Columbia; 30 for MIT).
+  // Short sample portfolio PDF in /public once it exists; the full portfolio is sent by email on request (decision D165).
   portfolioPath: null as string | null,
 }
 

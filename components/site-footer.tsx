@@ -23,6 +23,10 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         </ul>
         <p>{site.location[lang]}</p>
       </div>
+      <div className="wrap site-footer__legal">
+        <p>{ui.rights[lang]}</p>
+        <p>{ui.privacy[lang]}</p>
+      </div>
     </footer>
   )
 }

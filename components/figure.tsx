@@ -16,7 +16,10 @@ export function Figure({ image, lang, sizes, priority = false }: { image: Img; l
           className="figure__img"
         />
       </a>
-      {image.caption ? <figcaption className="figure__caption">{image.caption[lang]}</figcaption> : null}
+      <figcaption className="figure__caption">
+        {image.caption ? <span>{image.caption[lang]} </span> : null}
+        <span className="figure__credit">{ui.imageCredit[lang]}</span>
+      </figcaption>
     </figure>
   )
 }

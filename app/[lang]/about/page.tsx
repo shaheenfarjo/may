@@ -76,6 +76,9 @@ export default async function AboutPage({ params }: Props) {
               ) : null}
             </p>
           ) : null}
+          <p className="muted">
+            {ui.portfolioFull[lang]} <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>
+          </p>
         </div>
 
         <div className="cv">
