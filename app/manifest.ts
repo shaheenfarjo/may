@@ -3,10 +3,10 @@ import { site } from "@/lib/site"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: site.title,
-    short_name: "MAY",
-    description: site.description,
-    start_url: "/",
+    name: site.title.en,
+    short_name: site.shortName,
+    description: site.description.en,
+    start_url: "/en",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#ffffff",
