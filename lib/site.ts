@@ -43,7 +43,7 @@ export const about: { bio: T[]; education: Entry[]; experience: Entry[]; tools: 
   bio: [
     {
       en: "I am a senior architecture student at the University of Technology in Baghdad and an active member of the Archi Youth Community.",
-      ar: "أنا طالب في المرحلة الأخيرة بقسم العمارة في الجامعة التكنولوجية ببغداد، وعضو فاعل في مجتمع Archi Youth.",
+      ar: "أنا طالب في المرحلة الأخيرة بقسم العمارة في الجامعة التكنولوجية ببغداد، وعضو فاعل في مجتمع المعماريين الشباب (Archi Youth Community).",
     },
     {
       en: "I work at the crossroads of architecture, design and art, and treat experimentation as a method. My thesis, INBAT, applies that approach to agriculture, water and land rehabilitation in southern Iraq.",
@@ -63,10 +63,17 @@ export const about: { bio: T[]; education: Entry[]; experience: Entry[]; tools: 
       title: { en: "Exhibition booth, TEDxBaghdad", ar: "جناح معرض، TEDxBaghdad" },
       detail: { en: "Design of the event's exhibition booth.", ar: "تصميم جناح المعرض الخاص بالفعالية." },
     },
-    { period: { en: "Ongoing", ar: "مستمر" }, title: { en: "Member, Archi Youth Community", ar: "عضو، مجتمع Archi Youth" } },
+    {
+      period: { en: "Ongoing", ar: "مستمر" },
+      title: { en: "Marketing Specialist, Archi Youth Community (AYC)", ar: "أخصائي تسويق، مجتمع المعماريين الشباب (AYC)" },
+      detail: {
+        en: "Planned the 15-day campaign (Nov 2026) for the AYC talk “What Precedes Architecture” with the Iraqi Engineers Union.",
+        ar: "أعدّ الحملة التسويقية (15 يومًا، تشرين الثاني 2026) لجلسة AYC «ما الذي يسبق العمارة» بالتعاون مع نقابة المهندسين العراقية."
+      },
+    },
   ],
   // CONFIRM: only tools evidenced in his work are listed. Mohammed to add the rest.
-  tools: ["Rhinoceros 3D"],
+  tools: ["Canva", "Rhinoceros 3D"],
 }
 
 /** Public profiles shown in the footer, on About and in structured data (LinkedIn first once set). */
